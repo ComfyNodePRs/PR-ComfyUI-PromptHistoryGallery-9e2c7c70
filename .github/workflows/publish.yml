@@ -8,16 +8,19 @@ on:
     paths:
       - "pyproject.toml"
 
+permissions:
+  contents: read
+  issues: write
+
 jobs:
   publish-node:
     name: Publish Custom Node to registry
     runs-on: ubuntu-latest
-    permissions:
-      contents: read
+    if: ${{ github.repository_owner == 'x0x0b' }}
     steps:
       - name: Check out code
         uses: actions/checkout@v4
       - name: Publish Custom Node
-        uses: Comfy-Org/publish-node-action@1.0.1
+        uses: Comfy-Org/publish-node-action@v1
         with:
           personal_access_token: ${{ secrets.REGISTRY_ACCESS_TOKEN }}
